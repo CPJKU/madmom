@@ -7,6 +7,7 @@ This file contains tests for the madmom.processors module.
 
 from __future__ import absolute_import, division, print_function
 
+import argparse
 import tempfile
 import unittest
 
@@ -15,6 +16,16 @@ from madmom.models import *
 from madmom.processors import *
 
 tmp_file = tempfile.NamedTemporaryFile(delete=False).name
+
+
+class TestIOArguments(unittest.TestCase):
+
+    def test_missing_processing_mode(self):
+        parser = argparse.ArgumentParser()
+        io_arguments(parser)
+        with self.assertRaises(SystemExit) as error:
+            parser.parse_args([])
+        self.assertEqual(error.exception.code, 2)
 
 
 class TestProcessor(unittest.TestCase):

@@ -948,7 +948,8 @@ def io_arguments(parser, output_suffix='.txt', pickle=True, online=False):
     parser.add_argument('-v', dest='verbose', action='count',
                         help='increase verbosity level')
     # add subparsers
-    sub_parsers = parser.add_subparsers(title='processing options')
+    sub_parsers = parser.add_subparsers(title='processing options',
+                                        required=True)
 
     # pickle processor options
     if pickle:
