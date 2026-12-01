@@ -12,7 +12,7 @@ from os.path import join as pj
 
 import numpy as np
 
-from madmom.audio.chroma import DeepChromaProcessor, CLPChroma
+from madmom.audio import CLPChroma, CLPChromaProcessor, DeepChromaProcessor
 from madmom.audio.signal import Signal
 from madmom.features import Activations
 from . import AUDIO_PATH, ACTIVATIONS_PATH
@@ -45,6 +45,11 @@ class TestCLPChromaClass(unittest.TestCase):
                                    fmax=4200)
         data = Signal(sample_file)
         self.clp_10_from_signal = CLPChroma(data, fps=10)
+
+    def test_processor(self):
+        chroma = CLPChromaProcessor(fps=10)(sample_file)
+        self.assertIsInstance(chroma, CLPChroma)
+        np.testing.assert_allclose(chroma, self.clp_10)
 
     def test_process(self):
         # test with fps=50

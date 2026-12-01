@@ -24,7 +24,7 @@ and iterable. This way they can be used identically to numpy arrays.
 from __future__ import absolute_import, division, print_function
 
 # import submodules and classes used often
-from .chroma import DeepChromaProcessor
+from .chroma import CLPChroma, CLPChromaProcessor, DeepChromaProcessor
 from .signal import (FramedSignal, FramedSignalProcessor, Signal,
                      SignalProcessor, )
 from .spectrogram import (FilteredSpectrogram, FilteredSpectrogramProcessor,
