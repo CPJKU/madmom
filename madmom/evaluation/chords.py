@@ -727,12 +727,24 @@ class ChordEvaluation(EvaluationMixin):
 
     Parameters
     ----------
-    detections : str
-        File containing chords detections.
-    annotations : str
-        File containing chord annotations.
+    detections : numpy structured array
+        Detected chord segments with fields 'start', 'end' (in seconds), and
+        'label' (chord name).
+    annotations : numpy structured array
+        Reference chord segments in the same format as `detections`.
     name : str, optional
         Name of the evaluation object (e.g., the name of the song).
+
+    Examples
+    --------
+    To evaluate chord label files, load both with :func:`madmom.io.load_chords`.
+
+    >>> from madmom.io import load_chords
+    >>> detections = load_chords('tests/data/detections/dummy.chords.txt')
+    >>> annotations = load_chords('tests/data/annotations/dummy.chords')
+    >>> evaluation = ChordEvaluation(detections, annotations)
+    >>> print('%.3f' % evaluation.majmin)
+    0.641
 
     """
 
