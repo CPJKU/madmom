@@ -225,6 +225,9 @@ class CRFChordRecognitionProcessor(SequentialProcessor):
     fps : float
         Frames per second. Must correspond to the fps of the incoming
         activations and the model.
+    selected_chords : list, optional
+        Chord labels to choose from, e.g. ['C:maj', 'A:min', 'N']. Include
+        'N' to allow 'no chord'. If None, all chords are used.
 
     References
     ----------
@@ -270,9 +273,18 @@ class CRFChordRecognitionProcessor(SequentialProcessor):
            (1.6, 2.4..., 'A:maj'), (2.4..., 4.1, 'D:min')],
           dtype=[('start', '<f8'), ('end', '<f8'), ('label', 'O')])
     """
-    def __init__(self, model=None, fps=10, **kwargs):
+    def __init__(self, model=None, fps=10, selected_chords=None, **kwargs):
         from ..ml.crf import ConditionalRandomField
         from ..models import CHORDS_CFCRF
         crf = ConditionalRandomField.load(model or CHORDS_CFCRF[0])
         lbl = partial(majmin_targets_to_chord_labels, fps=fps)
+
+        if selected_chords is not None:
+            all_chords = lbl(range(len(crf.c)))["label"]
+            unknown = set(selected_chords) - set(all_chords)
+            if unknown:
+                raise ValueError("Unknown chords: {}. Accepted values: {}".format(
+                    ", ".join(sorted(unknown)), ", ".join(all_chords)))
+            crf.c = np.where(np.isin(all_chords, selected_chords), crf.c, -1e6)
+
         super(CRFChordRecognitionProcessor, self).__init__((crf, lbl))
