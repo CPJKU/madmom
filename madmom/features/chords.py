@@ -225,6 +225,9 @@ class CRFChordRecognitionProcessor(SequentialProcessor):
     fps : float
         Frames per second. Must correspond to the fps of the incoming
         activations and the model.
+    selected_chords : list, optional
+        Chord labels to choose from, e.g. ['C:maj', 'A:min', 'N']. Include
+        'N' to allow 'no chord'. If None, all chords are used.
 
     References
     ----------
@@ -280,7 +283,7 @@ class CRFChordRecognitionProcessor(SequentialProcessor):
             all_chords = lbl(range(len(crf.c)))["label"]
             unknown = set(selected_chords) - set(all_chords)
             if unknown:
-                raise ValueError("Unknown chords: {}. Accepted values: {}".format( 
+                raise ValueError("Unknown chords: {}. Accepted values: {}".format(
                     ", ".join(sorted(unknown)), ", ".join(all_chords)))
             crf.c = np.where(np.isin(all_chords, selected_chords), crf.c, -1e6)
 

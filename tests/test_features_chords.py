@@ -124,6 +124,17 @@ class TestCRFChordRecognitionProcessorClass(unittest.TestCase):
             labels = self.processor(activation)
             _compare_labels(self, labels, true_labels)
 
+    def test_selected_chords(self):
+        selected = ['F:maj', 'A:maj', 'N']
+        processor = CRFChordRecognitionProcessor(selected_chords=selected)
+        for activation in sample_cnn_acts:
+            labels = processor(activation)['label']
+            self.assertTrue(set(labels) <= set(selected))
+
+    def test_unknown_chords(self):
+        with self.assertRaises(ValueError):
+            CRFChordRecognitionProcessor(selected_chords=['Cmaj'])
+
 
 class TestDeepChromaChordRecognitionProcessorClass(unittest.TestCase):
     def setUp(self):
