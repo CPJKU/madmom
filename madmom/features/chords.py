@@ -278,6 +278,10 @@ class CRFChordRecognitionProcessor(SequentialProcessor):
 
         if selected_chords is not None:
             all_chords = lbl(range(len(crf.c)))["label"]
+            unknown = set(selected_chords) - set(all_chords)
+            if unknown:
+                raise ValueError("Unknown chords: {}. Accepted values: {}".format( 
+                    ", ".join(sorted(unknown)), ", ".join(all_chords)))
             crf.c = np.where(np.isin(all_chords, selected_chords), crf.c, -1e6)
-        
+
         super(CRFChordRecognitionProcessor, self).__init__((crf, lbl))
